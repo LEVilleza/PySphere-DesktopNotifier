@@ -1,0 +1,25 @@
+{
+  "reminders": [
+    {
+      "id": "e64cf05d516a4add850d147fbe871b51",
+      "title": "Drink Water",
+      "description": "Take a sip of water.",
+      "reminder_type": "interval",
+      "schedule_value": 1,
+      "enabled": true,
+      "last_triggered": null
+    },
+    {
+      "id": "76ce3c458bd040b7a669eb6a17f15bbd",
+      "title": "test",
+      "description": "",
+      "reminder_type": "interval",
+      "schedule_value": 3,
+      "enabled": true,
+      "last_triggered": null
+    }
+  ],
+  "settings": {
+    "play_sound": true
+  }
+}

@@ -92,9 +92,8 @@ class ReminderScheduler:
 
         delta = timedelta(minutes=minutes)
         if reminder.last_triggered is None:
-            # Fire first time after the interval has elapsed since creation is unknown.
-            # To avoid spamming immediately on load, require at least one interval.
-            return False
+            # If this reminder has never fired before, trigger once immediately.
+            return True
 
         return now - reminder.last_triggered >= delta
 

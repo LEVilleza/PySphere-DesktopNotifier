@@ -2,13 +2,25 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from typing import List, Tuple
 
 from models import Reminder, ReminderManager
 
 
+def _base_dir() -> str:
+    """Return directory suitable for storing mutable app data.
+
+    When frozen with PyInstaller, this is the directory of the executable.
+    Otherwise, it is the directory containing this file.
+    """
+    if getattr(sys, "frozen", False) and hasattr(sys, "executable"):
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.abspath(__file__))
+
+
 def _reminders_file_path() -> str:
-    base_dir = os.path.dirname(os.path.abspath(__file__))
+    base_dir = _base_dir()
     return os.path.join(base_dir, "reminders.json")
 
 

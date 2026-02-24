@@ -34,4 +34,24 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Reminders are stored in `reminders.json` in the same directory as `main.py`.
+Reminders are stored in `reminders.json` in the same directory as the code or built executable.
+
+## Building a Windows Executable (PyInstaller)
+
+To create a single-file `DesktopNotifierV2.exe` for distribution:
+
+1. Install PyInstaller (once per environment):
+
+```bash
+pip install pyinstaller
+```
+
+2. From the project directory, run:
+
+```bash
+pyinstaller --noconsole --onefile --name DesktopNotifierV2 main.py
+```
+
+3. The compiled executable will appear in the `dist` folder as `DesktopNotifierV2.exe`.
+
+When running the built executable, `reminders.json` will be created next to `DesktopNotifierV2.exe`, so you can keep the app and its data together when copying it to another machine.
